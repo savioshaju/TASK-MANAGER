@@ -3,13 +3,15 @@ import { useSelector } from "react-redux"
 import axiosInstance from "../Config/axiosInstance"
 import { toast } from "react-toastify"
 import NewTask from "../Components/NewTask"
+import { useNavigate } from "react-router-dom"
 
 export default function Home() {
-    const { _id: userId, token } = useSelector((state) => state.user)
+    const { _id: userId, token ,isLoggedIn } = useSelector((state) => state.user)
     const [tasks, setTasks] = useState([])
     const [loading, setLoading] = useState(false)
     const [isModalOpen, setIsModalOpen] = useState(false)
 
+    const navigate = useNavigate()
     const fetchTasks = () => {
         if (!userId) return
         setLoading(true)
@@ -30,6 +32,13 @@ export default function Home() {
             })
             .finally(() => setLoading(false))
     }
+    useEffect(() => {
+    
+        if (!isLoggedIn) {
+            navigate("/login")
+        }
+    }, [isLoggedIn, navigate])
+
 
     useEffect(() => {
         fetchTasks()
@@ -41,7 +50,7 @@ export default function Home() {
             method: "PUT",
             url: `/tasks/${taskId}`,
             headers: { Authorization: `Bearer ${token}` },
-            data: { completed: true, userId } 
+            data: { completed: true, userId }
         })
             .then((res) => {
                 const updatedTask = res?.data?.task

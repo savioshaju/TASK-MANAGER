@@ -3,7 +3,7 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const routes = require('./routes/index.js');
 const { connectDatabase } = require('./config/db.js');
-const  statusCodes  = require('./helpers/userHelper');
+const statusCodes = require('./helpers/userHelper');
 
 dotenv.config();
 const app = express();
@@ -11,10 +11,13 @@ const app = express();
 // Connect to DB
 connectDatabase();
 
-app.use(cors({
-    origin: '*', 
-    credentials: true,              
-}));
+const corsOptions = {
+    origin: process.env.FRONTEND_URL,
+    credentials: true,
+};
+app.use(cors(corsOptions));
+
+
 app.use(express.json());
 
 // Health check routes
