@@ -5,23 +5,6 @@ The app allows users to securely register, log in, and manage daily tasks with f
 
 ---
 
-## Table of Contents
-
-1. [Introduction](#introduction)  
-2. [Project Structure](#project-structure)  
-3. [Setup](#setup)  
-4. [Frontend Layout](#frontend-layout)  
-5. [Backend Layout](#backend-layout)  
-6. [Database](#database)  
-7. [Implementation](#implementation)  
-8. [Integration & Testing](#integration--testing)  
-9. [Deployment](#deployment)  
-10. [Submission](#submission)  
-11. [Evaluation](#evaluation)  
-12. [Conclusion](#conclusion)  
-
----
-
 ## Introduction
 
 The Personal Task Manager allows users to:
